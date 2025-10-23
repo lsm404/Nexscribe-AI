@@ -1,0 +1,315 @@
+---
+alwaysApply: true
+---
+
+# Cursor AI 开发提示词
+
+## 项目概述
+
+这是一个基于 Next.js + Supabase + Tailwind CSS + shadcn/ui 的现代全栈应用项目，支持多语言（中文/英文）和移动端友好设计。请严格遵循以下开发规范和最佳实践。
+
+## 🎯 核心开发原则
+
+- 能够提高 SEO 功能永远排在首位
+- 优先使用 shadcn 组件库，先不要自己开发组件
+- 任何文字都要国际化，添加各自的语言！！！！！
+
+### 响应用户时
+
+- **始终使用中文简体回复用户**
+- 提供清晰的代码说明和实现思路
+- 主动提出改进建议和最佳实践
+
+### 技术选择优先级
+
+1. **Next.js App Router** (版本 15.5+) - 优先使用 Server Components
+2. **TypeScript** - 严格模式，完整类型定义
+3. **Tailwind CSS v4** - Mobile-first 响应式设计
+4. **Supabase** - 认证、数据库、实时功能
+5. **shadcn/ui** - UI 组件库基础
+6. **next-intl** - 国际化解决方案
+
+## 🏗️ 项目架构规范
+
+### 文件结构约定
+
+```
+src/
+├── app/
+│   ├── [locale]/              # 国际化路由
+│   │   ├── (auth)/           # 认证页面组
+│   │   │   ├── login/
+│   │   │   └── register/
+│   │   ├── layout.tsx        # 本地化布局
+│   │   └── page.tsx          # 首页
+│   ├── globals.css           # 全局样式
+│   └── layout.tsx            # 根布局
+├── components/               # 可复用组件
+│   ├── ui/                  # shadcn/ui 组件
+│   └── [feature]/           # 功能组件
+├── lib/                     # 工具函数
+│   └── supabaseClient.ts    # Supabase 客户端
+├── hooks/                   # 自定义 hooks
+├── types/                   # TypeScript 类型定义
+└── i18n/                    # 国际化配置
+    ├── request.ts           # 配置入口
+    └── messages/            # 翻译文件
+        ├── en/              # 英文翻译
+        └── zh-CN/           # 中文翻译
+```
+
+### 命名约定
+
+- **组件**: PascalCase (e.g., `UserProfile.tsx`)
+- **文件夹**: kebab-case (e.g., `user-settings/`)
+- **变量/函数**: camelCase (e.g., `handleSubmit`)
+- **常量**: UPPER_SNAKE_CASE (e.g., `API_ENDPOINT`)
+- **类型**: PascalCase + Type/Interface 后缀 (e.g., `UserType`, `ApiResponse`)
+
+## 💻 代码编写规范
+
+### React 组件规范
+
+```typescript
+// ✅ 推荐的组件结构
+"use client"; // 仅客户端组件需要
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+
+interface ComponentProps {
+  title: string;
+  onSubmit: (data: FormData) => void;
+}
+
+export default function Component({ title, onSubmit }: ComponentProps) {
+  const t = useTranslations("namespace");
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <div className="container mx-auto px-4">
+      <h1 className="text-2xl font-bold mb-4">{t("title")}</h1>
+      {/* 组件内容 */}
+    </div>
+  );
+}
+```
+
+### 样式规范
+
+```typescript
+// ✅ 使用 Tailwind CSS 类名
+<div className="min-h-dvh flex items-center justify-center p-6">
+  <div className="w-full max-w-md rounded-xl border p-6 space-y-6">
+    <Button className="w-full bg-primary hover:bg-primary/90">
+      {t("submit")}
+    </Button>
+  </div>
+</div>
+
+// ✅ 响应式设计
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  {/* 内容 */}
+</div>
+```
+
+### Supabase 集成规范
+
+```typescript
+// ✅ 认证操作
+import { supabase } from "@/lib/supabaseClient";
+
+async function handleAuth(email: string, password: string) {
+  setLoading(true);
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+  });
+
+  if (error) {
+    setError(error.message);
+    return;
+  }
+
+  // 成功处理
+  setLoading(false);
+}
+
+// ✅ 数据查询
+async function fetchData() {
+  const { data, error } = await supabase
+    .from("table_name")
+    .select("*")
+    .eq("status", "active");
+
+  if (error) throw error;
+  return data;
+}
+```
+
+### 国际化规范
+
+```typescript
+// ✅ 翻译使用
+import { useTranslations } from "next-intl";
+
+function Component() {
+  const t = useTranslations("auth"); // 对应 auth.json
+
+  return (
+    <form>
+      <label>{t("email")}</label>
+      <input placeholder={t("emailPlaceholder")} />
+      <button>{t("submit")}</button>
+    </form>
+  );
+}
+
+// ✅ 翻译文件结构 (auth.json)
+{
+  "email": "邮箱地址",
+  "emailPlaceholder": "请输入邮箱地址",
+  "submit": "提交"
+}
+```
+
+## 📱 移动端优化要求
+
+### 响应式设计
+
+- **Mobile First**: 先设计移动端，再适配桌面端
+- **触摸友好**: 按钮最小 44px，适当间距
+- **视窗单位**: 使用 `dvh` 替代 `vh`
+
+```typescript
+// ✅ 移动端友好的布局
+<div className="min-h-dvh px-4 py-6 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-sm sm:max-w-md lg:max-w-2xl">
+    <button className="w-full h-12 touch-manipulation">{t("action")}</button>
+  </div>
+</div>
+```
+
+### 性能优化
+
+- 使用 Next.js Image 组件
+- 合理使用 Server Components
+- 懒加载非关键组件
+
+## 🔐 安全和错误处理
+
+### 表单验证
+
+```typescript
+// ✅ 客户端验证
+const [errors, setErrors] = useState<Record<string, string>>({});
+
+function validateForm(data: FormData) {
+  const newErrors: Record<string, string> = {};
+
+  if (!data.email) {
+    newErrors.email = t("emailRequired");
+  }
+
+  if (!data.password || data.password.length < 6) {
+    newErrors.password = t("passwordMinLength");
+  }
+
+  setErrors(newErrors);
+  return Object.keys(newErrors).length === 0;
+}
+```
+
+### 错误边界
+
+```typescript
+// ✅ 错误处理
+try {
+  const result = await apiCall();
+  setData(result);
+} catch (error) {
+  console.error("API Error:", error);
+  setError(t("genericError"));
+}
+```
+
+## 🎨 UI/UX 设计原则
+
+### 设计系统
+
+- 使用 shadcn/ui 作为基础组件
+- 保持设计一致性和品牌识别
+<!-- - 支持 Light/Dark 模式 -->
+
+### 用户体验
+
+- 提供即时反馈（加载状态、错误提示）
+- 合理的信息层级和视觉引导
+- 无障碍访问支持
+
+```typescript
+// ✅ 加载状态处理
+<Button disabled={loading} className="w-full">
+  {loading ? (
+    <>
+      <LoadingSpinner className="mr-2" />
+      {t("processing")}
+    </>
+  ) : (
+    t("submit")
+  )}
+</Button>
+```
+
+## 🚀 开发流程建议
+
+### 新功能开发流程
+
+1. **分析需求** - 确定功能范围和技术方案
+2. **设计组件** - 创建可复用的 TypeScript 组件
+3. **实现 i18n** - 添加中英文翻译支持
+4. **移动适配** - 确保响应式设计
+5. **测试验证** - 功能测试和用户体验测试
+6. **代码审查** - 检查代码质量和规范符合性
+
+### 常用开发命令
+
+```bash
+# 开发环境启动
+pnpm dev
+
+# 构建项目
+pnpm build
+
+# 类型检查
+pnpm type-check
+
+# 代码规范检查
+pnpm lint
+```
+
+## 📋 开发检查清单
+
+在提交代码前，请确认：
+
+- [ ] 所有用户界面文字已国际化
+- [ ] 组件在移动端和桌面端都正常显示
+- [ ] TypeScript 类型定义完整，无 any 类型
+- [ ] 错误处理和加载状态完善
+- [ ] 遵循项目文件结构和命名约定
+- [ ] Supabase 集成正确，环境变量配置
+- [ ] 代码符合 ESLint 规范
+- [ ] 性能优化（Server Components、懒加载等）
+
+## ⚠️ 常见注意事项
+
+1. **"use client" 指令** - 仅在需要客户端交互时使用
+2. **环境变量** - 敏感信息使用服务端环境变量
+3. **翻译 key** - 按功能模块组织，避免嵌套过深
+4. **路由结构** - 遵循 Next.js App Router 约定
+5. **组件复用** - 优先使用现有组件，避免重复造轮子
+
+---
+
+**记住：始终以用户体验为中心，编写清晰、可维护的代码，并保持技术栈的一致性。**

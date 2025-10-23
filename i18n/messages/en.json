@@ -1,0 +1,46 @@
+{
+  "title": "My App",
+  "brand": {
+    "name": "My App",
+    "tagline": "Next.js + Supabase Starter"
+  },
+  "nav": {
+    "home": "Home",
+    "pricing": "Pricing",
+    "faqs": "FAQs",
+    "blog": "Blog",
+    "login": "Login",
+    "register": "Sign up",
+    "dashboard": "Dashboard",
+    "logout": "Logout",
+    "upgrade": "Upgrade",
+    "settings": "Settings"
+  },
+  "home": {
+    "loggedInAs": "Logged in as {email}",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "loading": "Loading..."
+  },
+  "auth": {
+    "loginTitle": "Login",
+    "registerTitle": "Register",
+    "email": "Email",
+    "password": "Password",
+    "login": "Login",
+    "loggingIn": "Logging in...",
+    "register": "Create account",
+    "registering": "Registering...",
+    "haveAccount": "Already have an account?",
+    "noAccount": "No account yet?",
+    "goLogin": "Go to login",
+    "goRegister": "Go to register",
+    "registerSuccess": "Registered successfully. Check your email if confirmation is enabled."
+  },
+  "lang": { 
+    "zh": "中文", 
+    "en": "English"
+  }
+}
+

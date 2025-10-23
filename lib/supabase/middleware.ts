@@ -47,15 +47,24 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
 
-  if (
-    request.nextUrl.pathname !== "/" &&
-    !user &&
-    !request.nextUrl.pathname.startsWith("/login") &&
-    !request.nextUrl.pathname.startsWith("/auth")
-  ) {
-    // no user, potentially respond by redirecting the user to the login page
+  // 检查是否是认证相关路径（支持国际化路由）
+  const isAuthPath = 
+    request.nextUrl.pathname.includes("/auth/") ||
+    request.nextUrl.pathname.endsWith("/auth");
+
+  // 检查是否是公开路径
+  const isPublicPath = 
+    request.nextUrl.pathname === "/" ||
+    request.nextUrl.pathname.match(/^\/(zh-CN|en)\/?$/);
+
+  // 如果用户未登录且不在认证页面和公开页面，重定向到登录
+  if (!user && !isAuthPath && !isPublicPath) {
+    // 获取当前的 locale
+    const localeMatch = request.nextUrl.pathname.match(/^\/(zh-CN|en)/);
+    const locale = localeMatch ? localeMatch[1] : 'zh-CN';
+    
     const url = request.nextUrl.clone();
-    url.pathname = "/auth/login";
+    url.pathname = `/${locale}/auth/login`;
     return NextResponse.redirect(url);
   }
 
