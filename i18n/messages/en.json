@@ -6,6 +6,7 @@
   },
   "nav": {
     "home": "Home",
+    "transcribe": "AI Transcribe",
     "pricing": "Pricing",
     "faqs": "FAQs",
     "blog": "Blog",
@@ -41,6 +42,97 @@
   "lang": { 
     "zh": "中文", 
     "en": "English"
+  },
+  "transcribe": {
+    "title": "Turn audio, video and images to text",
+    "subtitle": "Transcribe with high accuracy · Supports multiple languages",
+    "aiPowered": "AI powered",
+    "features": {
+      "image": "Transcribe image",
+      "audio": "Transcribe audio",
+      "video": "Transcribe video",
+      "videoLink": "Transcribe video link",
+      "meeting": "Meeting note taker"
+    },
+    "tabs": {
+      "upload": "Upload",
+      "record": "Record",
+      "fromLink": "From link"
+    },
+    "upload": {
+      "title": "Choose a file",
+      "hint": "or drag and drop a file",
+      "limits": "Supports all image, video and audio formats, up to 100MB and 1 hour recording",
+      "button": "Choose File"
+    },
+    "terms": "By using the product, you agree to our Terms of Service and have read our Privacy Policy.",
+    "tools": {
+      "title": "Unlimited access to all our tools",
+      "items": {
+        "pdfConvert": {
+          "name": "PDF Convert",
+          "desc": "Convert files"
+        },
+        "pdfEdit": {
+          "name": "PDF Editor",
+          "desc": "Edit PDFs and images"
+        },
+        "aiRewrite": {
+          "name": "AI Rewrite",
+          "desc": "Rewrite text with AI"
+        },
+        "textToVoice": {
+          "name": "AI Text to Voice",
+          "desc": "Convert text to audio"
+        },
+        "notepad": {
+          "name": "Online Notepad",
+          "desc": "Take and draft notes"
+        },
+        "diagrams": {
+          "name": "AI Diagrams",
+          "desc": "Create diagrams with AI"
+        },
+        "aiDetect": {
+          "name": "AI Detector",
+          "desc": "Detect AI-generated content"
+        },
+        "wordCount": {
+          "name": "Word Counter",
+          "desc": "Count words and characters"
+        }
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "q1": {
+          "question": "What types of files can I upload for transcription?",
+          "answer": "You can upload audio files (MP3, WAV, AAC), video files (MP4, AVI, MOV), and images (JPG, PNG, GIF, PDF, screenshots)."
+        },
+        "q2": {
+          "question": "How does AI use my data?",
+          "answer": "Content is only processed to complete your transcription request. Your data is not used to train AI models. Files are processed securely and deleted by third-party processors within 30 days."
+        },
+        "q3": {
+          "question": "Does AI Transcribe support multiple languages?",
+          "answer": "Yes, AI Transcribe supports transcription in over 50 languages, making it suitable for international users and multilingual teams."
+        },
+        "q4": {
+          "question": "Can I transcribe Zoom meetings with AI Transcribe?",
+          "answer": "Yes, AI Transcribe makes it easy to transcribe Zoom meetings. You can upload your recorded Zoom audio or video files—formats like MP4, M4A, and more are fully supported."
+        },
+        "q5": {
+          "question": "Can AI Transcribe convert handwriting to text?",
+          "answer": "Yes, AI Transcribe supports handwriting recognition. You can upload handwritten notes as images or PDFs, and our AI will convert them into editable, searchable text."
+        }
+      }
+    },
+    "cta": {
+      "title": "Transcribe directly in the app",
+      "subtitle": "Get started to unlock more powerful AI features",
+      "button": "Start for free"
+    }
   }
 }
 

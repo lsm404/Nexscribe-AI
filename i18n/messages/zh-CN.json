@@ -6,6 +6,7 @@
   },
   "nav": {
     "home": "首页",
+    "transcribe": "AI 转录",
     "pricing": "定价",
     "faqs": "常见问题",
     "blog": "博客",
@@ -41,6 +42,97 @@
   "lang": { 
     "zh": "中文", 
     "en": "English"
+  },
+  "transcribe": {
+    "title": "将音频、视频和图像转换为文本",
+    "subtitle": "高精度转录 · 支持多种语言",
+    "aiPowered": "AI 驱动",
+    "features": {
+      "image": "转录图像",
+      "audio": "转录音频",
+      "video": "转录视频",
+      "videoLink": "转录视频链接",
+      "meeting": "会议记录"
+    },
+    "tabs": {
+      "upload": "上传",
+      "record": "录制",
+      "fromLink": "从链接"
+    },
+    "upload": {
+      "title": "选择文件",
+      "hint": "或拖放文件到此处",
+      "limits": "支持所有图像、视频和音频格式，最大 100MB，录音时长最多 1 小时",
+      "button": "选择文件"
+    },
+    "terms": "使用本产品即表示您同意我们的服务条款并已阅读我们的隐私政策。",
+    "tools": {
+      "title": "无限访问我们所有工具",
+      "items": {
+        "pdfConvert": {
+          "name": "PDF 转换",
+          "desc": "转换文件"
+        },
+        "pdfEdit": {
+          "name": "PDF 编辑",
+          "desc": "编辑 PDF 和图像"
+        },
+        "aiRewrite": {
+          "name": "AI 改写",
+          "desc": "使用 AI 重写文本"
+        },
+        "textToVoice": {
+          "name": "文字转语音",
+          "desc": "将文本转换为音频"
+        },
+        "notepad": {
+          "name": "在线记事本",
+          "desc": "记录和起草笔记"
+        },
+        "diagrams": {
+          "name": "AI 图表",
+          "desc": "使用 AI 创建图表"
+        },
+        "aiDetect": {
+          "name": "AI 检测",
+          "desc": "检测 AI 生成的内容"
+        },
+        "wordCount": {
+          "name": "字数统计",
+          "desc": "统计字数和字符"
+        }
+      }
+    },
+    "faq": {
+      "title": "常见问题",
+      "items": {
+        "q1": {
+          "question": "我可以上传哪些类型的文件进行转录？",
+          "answer": "您可以上传音频文件（MP3、WAV、AAC）、视频文件（MP4、AVI、MOV）和图像（JPG、PNG、GIF、PDF、屏幕截图）。"
+        },
+        "q2": {
+          "question": "AI 如何使用我的数据？",
+          "answer": "内容仅用于完成您的转录请求。您的数据不会用于训练 AI 模型。文件经过安全处理，第三方处理器会在 30 天内删除。"
+        },
+        "q3": {
+          "question": "AI 转录支持多种语言吗？",
+          "answer": "是的，AI 转录支持 50 多种语言的转录，适合国际用户和多语言团队。"
+        },
+        "q4": {
+          "question": "我可以用 AI 转录 Zoom 会议吗？",
+          "answer": "是的，您可以轻松转录 Zoom 会议。上传录制的 Zoom 音频或视频文件，支持 MP4、M4A 等格式。"
+        },
+        "q5": {
+          "question": "AI 转录可以将手写内容转换为文本吗？",
+          "answer": "是的，支持手写识别。您可以上传手写笔记的图像或 PDF，我们的 AI 会将它们转换为可编辑、可搜索的文本。"
+        }
+      }
+    },
+    "cta": {
+      "title": "直接在应用中转录",
+      "subtitle": "立即开始，解锁更强大的 AI 功能",
+      "button": "免费开始"
+    }
   }
 }
 

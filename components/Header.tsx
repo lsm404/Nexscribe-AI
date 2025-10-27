@@ -30,6 +30,7 @@ export default function Header() {
 
   const navItems = [
     { key: "home", href: "/" },
+    { key: "transcribe", href: "/transcribe" },
     { key: "pricing", href: "/pricing" },
     { key: "faqs", href: "/faqs" },
     { key: "blog", href: "/blog" }
